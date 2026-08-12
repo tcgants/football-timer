@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<title>Football Practice Clock</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+<link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+<header class="topbar">
+  <div><div class="eyebrow">FOOTBALL PRACTICE</div><h1>Segment Clock</h1></div>
+  <div class="top-actions"><button id="coachViewBtn" class="ghost">Coach View</button><button id="sidelineBtn" class="ghost">Sideline</button></div>
+</header>
+
+<main class="layout">
+<section class="clock-card" id="clockCard">
+  <div class="status-row"><div id="statusPill" class="pill">READY</div><div id="schedulePill" class="pill schedule">ON SCHEDULE</div></div>
+  <div class="label">CURRENT PERIOD</div>
+  <div id="currentName" class="current-name">Dynamic Warmup</div>
+  <div id="currentCategory" class="category-badge">Warmup</div>
+  <div id="timer" class="timer">10:00</div>
+  <div id="periodWindow" class="period-window">3:30–3:40 PM</div>
+
+  <div class="meta-grid">
+    <div><div class="label">NEXT</div><div id="nextName" class="meta-value">Indy</div></div>
+    <div><div class="label">PRACTICE LEFT</div><div id="practiceLeft" class="meta-value">1:55:00</div></div>
+    <div><div class="label">START</div><div id="startTimeDisplay" class="meta-value">3:30 PM</div></div>
+    <div><div class="label">PROJECTED END</div><div id="endTimeDisplay" class="meta-value">5:25 PM</div></div>
+  </div>
+
+  <div class="controls primary-controls">
+    <button id="startPauseBtn" class="primary">Start</button><button id="plusBtn">+1 Min</button><button id="nextBtn">Next</button>
+  </div>
+  <div class="controls">
+    <button id="prevBtn" class="ghost">Previous</button><button id="resetBtn" class="ghost">Reset</button><button id="hornBtn" class="ghost">Horn</button><button id="lockBtn" class="ghost">Lock Controls</button>
+  </div>
+  <div id="warningBanner" class="warning-banner hidden"></div>
+</section>
+
+<section class="panel" id="editorPanel">
+  <div class="panel-head"><div><div class="eyebrow">PRACTICE PLAN</div><h2>Periods</h2></div><button id="addBtn">Add Period</button></div>
+
+  <div class="schedule-editor">
+    <label>Practice start<input type="time" id="practiceStart" value="15:30"></label>
+    <label>Warning sound<select id="warningMode"><option value="both">Horn + Voice</option><option value="voice">Voice only</option><option value="horn">Horn only</option><option value="none">None</option></select></label>
+  </div>
+
+  <div class="settings-row">
+    <label><input type="checkbox" id="autoToggle" checked> Auto advance</label>
+    <label><input type="checkbox" id="wakeToggle" checked> Keep screen awake</label>
+    <label><input type="checkbox" id="warn5Toggle" checked> 5-minute warning</label>
+    <label><input type="checkbox" id="warn1Toggle" checked> 1-minute warning</label>
+  </div>
+
+  <div id="periodList" class="period-list"></div>
+
+  <div class="save-row"><input id="planName" placeholder="Plan name (e.g. Tuesday Defense)"><button id="savePlanBtn">Save Plan</button></div>
+  <div class="saved-row"><select id="savedPlans"><option value="">Saved plans…</option></select><button id="loadPlanBtn" class="ghost">Load</button><button id="deletePlanBtn" class="danger ghost">Delete</button></div>
+</section>
+
+<section class="panel coach-panel hidden" id="coachPanel">
+  <div class="panel-head"><div><div class="eyebrow">COACH VIEW</div><h2>Coming Up</h2></div><button id="closeCoachBtn" class="ghost">Close</button></div>
+  <div id="coachCurrent" class="coach-current"></div><div id="coachUpcoming" class="coach-upcoming"></div>
+</section>
+</main>
+
+<template id="periodTemplate">
+<div class="period-row">
+  <div class="row-top"><span class="drag">☰</span><input class="period-name"><input class="period-min" type="number" min="1" max="90" inputmode="numeric"><span class="min-label">min</span></div>
+  <div class="row-bottom">
+    <select class="period-category"><option>Warmup</option><option>Offense</option><option>Defense</option><option>Special Teams</option><option>Team</option><option>Conditioning</option><option>Break</option><option>Other</option></select>
+    <input class="period-notes" placeholder="Notes (optional)">
+    <button class="move-up ghost">↑</button><button class="move-down ghost">↓</button><button class="duplicate ghost">⧉</button><button class="remove danger ghost">×</button>
+  </div>
+</div>
+</template>
+<script src="app.js"></script>
+</body>
+</html>
